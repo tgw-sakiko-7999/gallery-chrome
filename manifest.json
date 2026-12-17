@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "原图收藏 · 四站快存",
+  "version": "2.1.0",
+  "minimum_chrome_version": "122",
+  "description": "将四站原图直接写入授权的原图收藏目录，读回校验并去重。",
+  "options_page": "settings.html",
+  "permissions": ["storage", "declarativeNetRequestWithHostAccess"],
+  "host_permissions": ["https://*.hdslb.com/*", "https://*.pximg.net/*", "https://*.donmai.us/*", "https://pbs.twimg.com/*"],
+  "background": {"service_worker": "worker.js"},
+  "action": {"default_popup": "popup.html", "default_title": "原图收藏"},
+  "content_scripts": [{"matches": ["https://t.bilibili.com/*", "https://www.bilibili.com/opus/*", "https://space.bilibili.com/*", "https://www.pixiv.net/*", "https://danbooru.donmai.us/*", "https://x.com/*", "https://www.x.com/*", "https://twitter.com/*", "https://www.twitter.com/*"], "js": ["content.js"]}]
+}
